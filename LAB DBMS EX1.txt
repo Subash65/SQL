@@ -1,0 +1,72 @@
+				DBMS EXERCISE 1
+
+TANMAY ANAND
+21BCB7051
+
+
+
+1.
+insert into employee(First_Name,Mid_Name ,Last_Name ,SSN_Number ,Birthday ,Address ,Sex ,Salary, Supervisor_SSN ,Department_Number) values
+('Doug','E,'Gilbert','554433221','60-06-09','11 S 59 E, Salt Lake City, UT','M',80000,'NULL',3),
+('Joyce','','PAN','543216789','70-02-07','35 S 18 E, Salt Lake City, UT ','F',70000,'NULL',2),
+('Frankin','T','Wong','333445555','45-12-08','638 Voss, Houston, TX','M,40000 ,'554433221',5),
+('Jennifer','S','Wallace','987654321','31-06-20','291 Berry, Bellaire, TX','F',43000,'554433221',4),
+('John','B','Smith','123456789','55-01-09','731 Fondren, Houston, TX','M',30000,'333445555',5),
+('Ramesh','K','Narayan','666884444','52-09-15','5631 Rice, Houston, TX','F',25000,'333445555',5),
+('Joyce','A','English ','453453453','62-07-31','975 Fire Oak, Humble, TX','M',38000,'333445555',5),
+('James','E','Borg','888665555','27-11-27','450 Stone, Houston, TX','M',55000,'543216789',1),
+('Alicia','J','Zelaya','999887777','58-07-19','3321 Castle, Spring, TX','F',25000,'987654321',4),
+('Ahmad,'V','Jabbar','987987987','59-03-29','980 Dallas, Houston, TX','M',25000,'987654321',4);
+
+
+insert into department(Department_Name,Department_Number,ManagerSSN,ManageStartDate) values
+('Manufacture',1,'888665555','71-06-19'),
+('Administration',2,'543216789','99-01-04'),
+('Headquarter',3,'554433221','55-09-22'),
+('Finance',4,'987654321','85-01-01'),
+('Research',5,'333445555','78-05-22');
+
+
+insert into PROJECT (Project_Name,Project_Number,Project_Location,Department_Number) VALUES
+('ProjectA',3388,'Houston',1),
+('ProjectB',1945,'Salt Lake City',3),
+('ProjectC',6688,'Houston',5),
+('ProjectD',2423,'Bellaire',4),
+('ProjectE',7745,'Sugarland',5),
+('ProjectF',1566,'Salt Lake City',3),
+('ProjectG',1234,'New York',2),
+('ProjectH',3467,'Stafford',4),
+('ProjectI',4345,'Chicago',1),
+('ProjectJ',2212,'San Francisco',2);
+
+
+2. select * from emloyee;
+
+3. select First_Name,SSN_Number,Supervisor_SSN from employee;
+
+5. select distinct salary from employee;
+
+6. select ManagerSSN, ManageStartDate from department where Department_Name='finance';
+
+7. update employee set Department_Number=5 where First_Name='Joyce';
+
+8. alter department add DepartmentPhoneNum  int(10);
+   update dept set phno=1234567890 where Department_Number=1;
+   update dept set phno=1122334455 where Department_Number=2;
+   update dept set phno=9988776655 where Department_Number=3;
+   update dept set phno=9876543210 where Department_Number=4;
+   update dept set phno=5566778899 where Department_Number=5;
+
+9. alter table department modify DepartmentPhoneNum int(11);
+
+10. alter table department rename column DepartmentPhoneNum to PhNo;
+
+11. ALTER TABLE department RENAME TO DEPT;
+
+12. alter table DEPT drop column PhNo;
+
+13. create table COPYOFDEPT as select * from DEPT;
+
+14. delete from COPYOFDEPT; 
+
+15. drop table COPYOFDEPT;
